@@ -1,23 +1,27 @@
 # 🎬 OTT Churn Prediction and Retention System
 
+A Machine Learning-powered full-stack web application that predicts customer churn for OTT platforms and provides personalized retention strategies. The system uses **XGBoost**, **SMOTE**, **FastAPI**, **MongoDB**, and the **MERN Stack** to identify users at risk of leaving and help businesses improve customer retention.
+
+---
+
 ## 📌 Overview
 
-The **OTT Churn Prediction and Retention System** is a full-stack machine learning application designed to help OTT platforms identify users who are likely to cancel their subscriptions and take proactive retention measures.
+OTT platforms such as Netflix, Amazon Prime Video, and Disney+ face significant customer churn due to increasing competition and multiple subscription options.
 
-The system analyzes customer behavior patterns, predicts churn risk using **XGBoost**, classifies users into different churn levels, and recommends personalized retention strategies.
+This project leverages Machine Learning to analyze user behavior, predict churn probability, classify customers into risk levels, and recommend retention actions before users cancel their subscriptions.
 
 ---
 
 ## 🚀 Problem Statement
 
-OTT platforms face significant customer churn due to increasing competition and multiple subscription choices. Traditional churn prediction systems often:
+Traditional churn prediction systems often:
 
-* Focus only on binary churn prediction (Churn / Non-Churn)
+* Focus only on binary classification (Churn / Non-Churn)
 * Struggle with imbalanced datasets
 * Lack personalized retention strategies
-* Are not integrated into complete web-based applications
+* Are not integrated with complete web applications
 
-This project addresses these challenges by providing a multi-level churn prediction and retention framework.
+This project addresses these challenges through a multi-level churn prediction and retention framework.
 
 ---
 
@@ -30,8 +34,23 @@ This project addresses these challenges by providing a multi-level churn predict
   * 🟡 Medium Churn Risk
   * 🟢 Low Churn Risk
 * Provide targeted retention offers.
-* Build a scalable full-stack web application.
-* Support data-driven decision making for OTT platforms.
+* Build a scalable full-stack application.
+* Support data-driven business decision making.
+
+---
+
+## ✨ Key Features
+
+* User Authentication
+* Admin Authentication
+* Churn Risk Prediction
+* Multi-Level Churn Classification
+* Personalized Retention Strategies
+* Dashboard Analytics
+* MongoDB Integration
+* REST APIs
+* Machine Learning Integration
+* FastAPI-Based Prediction Service
 
 ---
 
@@ -41,25 +60,26 @@ This project addresses these challenges by providing a multi-level churn predict
 
 * React.js
 * Context API
-* Responsive User Dashboard
+* Responsive UI
+* User Dashboard
 * Admin Dashboard
 
 ### Backend
 
 * Node.js
 * Express.js
+* JWT Authentication
+
+### ML Service
+
 * FastAPI
+* Python
+* Scikit-Learn
+* XGBoost
 
 ### Database
 
 * MongoDB
-
-### Machine Learning
-
-* Python
-* Scikit-Learn
-* XGBoost
-* SMOTE
 
 ---
 
@@ -77,35 +97,40 @@ Customer data is collected from an OTT churn dataset containing:
 
 ### 2. Data Preprocessing
 
-* Missing value handling
-* Feature encoding
-* Data cleaning
-* Feature normalization
+* Missing Value Handling
+* Data Cleaning
+* Feature Encoding
+* Feature Normalization
 
 ### 3. Class Imbalance Handling
 
-The dataset is balanced using **SMOTE (Synthetic Minority Oversampling Technique)** to improve churn detection.
+The dataset is balanced using:
+
+**SMOTE (Synthetic Minority Oversampling Technique)**
+
+This improves the model's ability to detect churn users.
 
 ### 4. Feature Selection
 
-Important features affecting churn are identified to improve prediction accuracy.
+Important features influencing churn are identified to improve model performance and reduce noise.
 
 ### 5. Model Training
 
-Multiple algorithms were evaluated:
+The following algorithms were evaluated:
 
 * Logistic Regression
 * Decision Tree
 * Random Forest
 * XGBoost
 
-### 6. Final Model Selection
+### 6. Model Selection
 
-**XGBoost** was selected because it:
+**XGBoost** was selected as the final model because:
 
 * Handles complex non-linear relationships
 * Performs well on imbalanced datasets
-* Provides higher accuracy and generalization performance
+* Provides higher accuracy
+* Offers better generalization
 
 ### 7. Churn Classification
 
@@ -117,39 +142,23 @@ Users are categorized into:
 | Medium      | Moderate risk               |
 | Low         | Low probability of leaving  |
 
----
+### 8. Retention Strategy
 
-## 🎁 Retention Strategy
-
-### High Churn Users
+#### 🔴 High Churn Users
 
 * Premium discounts
 * Exclusive subscription offers
-* Personalized engagement campaigns
+* Personalized campaigns
 
-### Medium Churn Users
+#### 🟡 Medium Churn Users
 
 * Standard promotional offers
 * Renewal reminders
 
-### Low Churn Users
+#### 🟢 Low Churn Users
 
-* Loyalty programs
+* Loyalty rewards
 * Trust-based retention strategies
-
----
-
-## ✨ Key Features
-
-* User Authentication
-* Admin Authentication
-* Churn Risk Prediction
-* Multi-Level Churn Classification
-* Personalized Retention Strategies
-* Dashboard Analytics
-* MongoDB Integration
-* RESTful APIs
-* Machine Learning Integration
 
 ---
 
@@ -162,6 +171,7 @@ Users are categorized into:
 | ML Service       | FastAPI, Python              |
 | Database         | MongoDB                      |
 | Machine Learning | XGBoost, Scikit-Learn, SMOTE |
+| Authentication   | JWT                          |
 | Version Control  | Git, GitHub                  |
 
 ---
@@ -170,6 +180,7 @@ Users are categorized into:
 
 ```text
 mern-churn/
+│
 ├── frontend/
 │   ├── src/
 │   ├── public/
@@ -178,6 +189,7 @@ mern-churn/
 ├── backend/
 │   ├── routes/
 │   ├── models/
+│   ├── middleware/
 │   └── server.js
 │
 ├── ml-service/
@@ -187,8 +199,91 @@ mern-churn/
 │   ├── main.py
 │   └── requirements.txt
 │
+├── .gitignore
 └── README.md
 ```
+
+---
+
+## ⚙️ Installation & Setup
+
+### Clone Repository
+
+```bash
+git clone https://github.com/your-username/ott-churn-prediction.git
+cd ott-churn-prediction
+```
+
+---
+
+### Frontend Setup
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend runs on:
+
+```text
+http://localhost:5173
+```
+
+---
+
+### Backend Setup
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+Backend runs on:
+
+```text
+http://localhost:5000
+```
+
+---
+
+### ML Service Setup
+
+```bash
+cd ml-service
+
+python -m venv venv
+
+# Windows
+venv\Scripts\activate
+
+pip install -r requirements.txt
+
+uvicorn main:app --reload --port 8000
+```
+
+FastAPI runs on:
+
+```text
+http://localhost:8000
+```
+
+Swagger Documentation:
+
+```text
+http://localhost:8000/docs
+```
+
+---
+
+## ▶️ Running the Application
+
+| Service    | Command                               |
+| ---------- | ------------------------------------- |
+| Frontend   | npm run dev                           |
+| Backend    | npm start                             |
+| ML Service | uvicorn main:app --reload --port 8000 |
 
 ---
 
@@ -196,28 +291,49 @@ mern-churn/
 
 * Improved churn prediction accuracy.
 * Early identification of at-risk customers.
-* Personalized retention campaigns.
 * Reduced customer attrition.
-* Better business decision-making for OTT platforms.
+* Personalized retention campaigns.
+* Better business decision-making.
 
 ---
 
 ## 🔮 Future Enhancements
 
-* Real-time churn prediction APIs
-* Deep Learning-based churn models
-* Personalized content recommendation system
-* Mobile application support
-* Cloud deployment and scalability improvements
+* Real-Time Churn Prediction
+* Deep Learning Models
+* Recommendation System Integration
+* Mobile Application Support
+* Cloud Deployment
+* Advanced Analytics Dashboard
 
 ---
 
-## 👩‍💻 Authors
+## 📸 Screenshots
 
-Developed as a Machine Learning and Full Stack Development project focused on OTT customer retention and churn analytics.
+Add screenshots here:
+
+* Home Page
+* User Dashboard
+* Admin Dashboard
+* Churn Prediction Result
+* FastAPI Swagger Documentation
+
+---
+
+## 👩‍💻 Author
+
+### Meghana Ponna
+
+B.Tech Student | Full Stack Developer | Machine Learning Enthusiast
+
+This project was developed to predict OTT customer churn using Machine Learning and provide targeted retention strategies through a full-stack web application.
+
+GitHub: https://github.com/MeghanaPonna
+
+LinkedIn: https://www.linkedin.com/in/meghana-ponna
 
 ---
 
 ## 📜 License
 
-This project is developed for academic and learning purposes.
+This project is developed for educational and academic purposes.
